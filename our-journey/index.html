@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Aloo, Din</title>
+    <meta name="description" content="I LOVE UUU SHEIRAAAAA">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/1.8.3/jquery.min.js" integrity="sha512-J9QfbPuFlqGD2CYVCa6zn8/7PEgZnGpM5qtFOBZgwujjDnG5w5Fjx46YzqvIh/ORstcj7luStvvIHkisQi5SKw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.9.2/jquery-ui.min.js" integrity="sha512-cViKBZswH231Ui53apFnPzem4pvG8mlCDrSyZskDE9OK2gyUd/L08e1AC0wjJodXYZ1wmXEuNimN1d3MWG7jaQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+    <link rel="stylesheet" type="text/css" href="css/style.css">
+    <link rel="stylesheet" type="text/css" href="css/font-awesome.css">
+
+    <script src="js/flipbook.min.js"></script>
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            // Inisialisasi FlipBook
+            $("#container").flipBook({
+                pages: [{
+                        src: "images/book2/page1.png",
+                        thumb: "images/book2/thumb1.png",
+                        title: "Cover"
+                    },
+                    {
+                        src: "images/book2/page2.png",
+                        thumb: "images/book2/thumb2.png",
+                        title: "Page two"
+                    },
+                    {
+                        src: "images/book2/page3.png",
+                        thumb: "images/book2/thumb3.png",
+                        title: "Page three"
+                    },
+                    {
+                        src: "images/book2/page4.png",
+                        thumb: "images/book2/thumb4.png",
+                        title: "Page four"
+                    },
+                    {
+                        src: "images/book2/page5.png",
+                        thumb: "images/book2/thumb5.png",
+                        title: "Page four"
+                    },
+                    {
+                        src: "images/book2/page6.png",
+                        thumb: "images/book2/thumb6.png",
+                        title: "Last Page, But I Love You"
+                    }
+                ]
+            });
+    
+            // Menambahkan elemen audio ke dalam body
+            var audio = $("<audio>", {
+                id: "bg-music",
+                loop: true
+            }).append($("<source>", {
+                src: "mp3/audio.mp3",
+                type: "audio/mpeg"
+            }));
+    
+            $("body").append(audio);
+    
+            // Memainkan audio secara otomatis
+            var music = document.getElementById("bg-music");
+            var playPromise = music.play();
+    
+            if (playPromise !== undefined) {
+                playPromise.then(() => {
+                    console.log("Music is playing");
+                }).catch(error => {
+                    console.log("Autoplay prevented, waiting for user interaction.");
+                });
+            }
+        });
+    </script>
+    
+</head>
+
+
+<body>
+    <div id="container"></div>
+
+        <audio id="bg-music" loop>
+            <source src="mp3/audio.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+        </audio>
+    
+        <button id="play-button">Play Music</button>
+    
+        <div id="container"></div>
+    
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                var audio = document.getElementById('bg-music');
+                var button = document.getElementById('play-button');
+    
+                button.addEventListener('click', function () {
+                    if (audio.paused) {
+                        audio.play();
+                        button.textContent = "Pause Music";
+                    } else {
+                        audio.pause();
+                        button.textContent = "Play Music";
+                    }
+                });
+            });
+        </script>
+    
+    
+</body>
+
+</html>
